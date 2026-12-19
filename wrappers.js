@@ -5,6 +5,17 @@ const BSON = require('bson');
 
 const ObjectId = BSON.ObjectId;
 
+const SUPPORTED_BSON_MAJORS = [6, 7];
+const bsonMajor = ObjectId.prototype[Symbol.for('@@mdb.bson.version')];
+
+// The MongoDB driver rejects ObjectIds built by a different bson major than its own, so a bson we
+// have not verified fails here at load time rather than inside a driver call.
+if (!SUPPORTED_BSON_MAJORS.includes(bsonMajor)) {
+  throw new Error(
+    `@ortoo/grpc-utils supports bson ${SUPPORTED_BSON_MAJORS.join(' or ')} but found ${bsonMajor}`
+  );
+}
+
 const wrappers = {};
 
 module.exports = wrappers;

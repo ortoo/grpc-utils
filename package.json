@@ -6,7 +6,6 @@
   "dependencies": {
     "backo": "^1.1.0",
     "backoff": "^2.5.0",
-    "bson": "^6.8.0",
     "debug": "^2.2.0",
     "duplexer2": "^0.1.4",
     "is-plain-object": "^2.0.1",
@@ -22,6 +21,9 @@
   "devDependencies": {
     "@grpc/grpc-js": "^1.0.3",
     "@ortoo/protobufjs": "6.11.4-ortoo.2",
+    "bson": "^6.8.0",
+    "bson6": "npm:bson@^6.10.4",
+    "bson7": "npm:bson@^7.4.0",
     "chai": "^4.0.0",
     "eslint": "^8.31.0",
     "eslint-plugin-mocha": "^10.1.0",
@@ -34,7 +36,8 @@
   },
   "peerDependencies": {
     "@grpc/grpc-js": "^0.6.15 || ^0.7.1 || ^1.0.3",
-    "@ortoo/protobufjs": "^6.8.1"
+    "@ortoo/protobufjs": "^6.8.1",
+    "bson": "^6.8.0 || ^7.0.0"
   },
   "scripts": {
     "test": "mocha",
